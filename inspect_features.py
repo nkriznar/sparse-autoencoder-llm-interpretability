@@ -1,4 +1,5 @@
 from src.interpretation import SAEInterpreter
+from src.model_wrapper import get_default_device
 
 
 def main():
@@ -6,7 +7,7 @@ def main():
         checkpoint_path="artifacts/sae_checkpoint.pt",
         activations_path="data/processed/activations.pt",
         metadata_path="data/processed/metadata.json",
-        device="cpu",
+        device=get_default_device(),
     )
 
     interpreter.load()

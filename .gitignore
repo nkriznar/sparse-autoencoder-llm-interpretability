@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Temp/testing files
+tmp_*.py
+*.log
+*.txt
+!README.md
+!requirements.txt
+
+# Large model artifacts (regenerated locally)
+artifacts/
+data/processed/
+
+# OS files
+.DS_Store
+Thumbs.db

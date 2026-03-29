@@ -1,0 +1,22 @@
+name: llm-sae-interpretability
+channels:
+  - pytorch
+  - nvidia
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.10
+  - pytorch
+  - torchvision
+  - torchaudio
+  - pytorch-cuda=12.1
+  - pip
+  - pip:
+      - torch-directml
+      - transformers>=4.38.0
+      - accelerate>=0.28.0
+      - datasets
+      - sentencepiece
+      - tqdm
+      - scikit-learn
+      - matplotlib

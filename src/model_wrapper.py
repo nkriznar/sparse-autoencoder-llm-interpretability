@@ -1,6 +1,17 @@
 from transformers import AutoTokenizer, AutoModelForCausalLM
 import torch
 
+def get_default_device():
+    if torch.cuda.is_available():
+        return "cuda"
+    try:
+        import torch_directml
+        if torch_directml.is_available():
+            return torch_directml.device()
+    except Exception:
+        pass
+    return "cpu"
+
 
 class CausalLMWrapper:
     def __init__(
@@ -12,12 +23,12 @@ class CausalLMWrapper:
         self.model_name = model_name
 
         if device is None:
-            self.device = "cuda" if torch.cuda.is_available() else "cpu"
+            self.device = get_default_device()
         else:
             self.device = device
 
         if torch_dtype is None:
-            if self.device == "cuda":
+            if str(self.device).startswith("cuda"):
                 self.torch_dtype = torch.float16
             else:
                 self.torch_dtype = torch.float32

@@ -27,7 +27,7 @@ class SAEIntervention:
         self.hook_layer_name = None
 
     def load_sae(self) -> None:
-        checkpoint = torch.load(self.checkpoint_path, map_location=self.device)
+        checkpoint = torch.load(self.checkpoint_path, map_location="cpu")
 
         input_dim = checkpoint["input_dim"]
         latent_dim = checkpoint["latent_dim"]

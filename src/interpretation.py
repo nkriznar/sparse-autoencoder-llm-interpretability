@@ -23,7 +23,7 @@ class SAEInterpreter:
         self.latents = None
 
     def load(self) -> None:
-        checkpoint = torch.load(self.checkpoint_path, map_location=self.device)
+        checkpoint = torch.load(self.checkpoint_path, map_location="cpu")
 
         input_dim = checkpoint["input_dim"]
         latent_dim = checkpoint["latent_dim"]
@@ -33,7 +33,7 @@ class SAEInterpreter:
         self.model.to(self.device)
         self.model.eval()
 
-        self.activation_matrix = torch.load(self.activations_path, map_location=self.device)
+        self.activation_matrix = torch.load(self.activations_path, map_location="cpu")
 
         with open(self.metadata_path, "r", encoding="utf-8") as f:
             self.metadata = json.load(f)

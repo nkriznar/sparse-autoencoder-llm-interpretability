@@ -3,6 +3,7 @@ import torch
 
 from src.sae import SparseAutoencoder
 from src.trainer import SAETrainer
+from src.model_wrapper import get_default_device
 
 
 def main():
@@ -22,7 +23,7 @@ def main():
         batch_size=32,
         num_epochs=15,
         l1_lambda=1e-3,
-        device="cpu",
+        device=get_default_device(),
     )
 
     print("\nStarting training...\n")
