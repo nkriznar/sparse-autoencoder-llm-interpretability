@@ -15,7 +15,7 @@ def main():
     print("Interpreter loaded successfully.")
     print(f"Latent matrix shape: {latents.shape}")
 
-    feature_index = 124
+    feature_index = 10
     top_examples = interpreter.get_top_examples_for_feature(feature_index=feature_index, top_k=10)
 
     print(f"\nTop examples for feature {feature_index}:\n")

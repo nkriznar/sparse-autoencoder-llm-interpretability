@@ -270,3 +270,21 @@ This project demonstrates how to:
 - perform causal interventions  
 
 This provides a framework for understanding and controlling neural network behavior.
+
+## 📁 File Descriptions
+
+### src/
+
+- **model_wrapper.py** – Loads the LLM and provides utilities to run prompts and extract hidden activations from a specific layer.  
+- **data_generator.py** – Generates the SAE training dataset by passing prompts through the LLM and saving token-level activations with metadata.  
+- **sae.py** – Defines the Sparse Autoencoder architecture (encoder, decoder, and loss function).  
+- **trainer.py** – Implements the training loop for the SAE, including optimization and loss tracking.  
+- **interpretation.py** – Provides tools to analyze latent features and map them back to tokens and their context.  
+- **intervention.py** – Implements feature clamping (intervention) by modifying latent features during the LLM forward pass.  
+
+### scripts/
+
+- **generate_dataset.py** – Runs the full pipeline to create and save the activation dataset from a set of prompts.  
+- **train_sae.py** – Trains the Sparse Autoencoder using the generated activation dataset.  
+- **inspect_features.py** – Allows selecting specific features to inspect and analyze their corresponding tokens and contexts.  
+- **clamp_feature.py** – Performs the steering (intervention) analysis by clamping a feature and comparing baseline vs modified outputs.  
