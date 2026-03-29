@@ -10,6 +10,7 @@ class SAETrainer:
         batch_size: int = 32,
         num_epochs: int = 20,
         l1_lambda: float = 1e-3,
+        patience: int = 5,
         device: str = "cpu",
     ):
         self.model = model
@@ -17,6 +18,7 @@ class SAETrainer:
         self.batch_size = batch_size
         self.num_epochs = num_epochs
         self.l1_lambda = l1_lambda
+        self.patience = patience
         self.device = device
 
         self.model.to(self.device)
@@ -32,6 +34,8 @@ class SAETrainer:
         dataloader = DataLoader(dataset, batch_size=self.batch_size, shuffle=True)
 
         history = []
+        best_loss = float('inf')
+        patience_counter = 0
 
         for epoch in range(self.num_epochs):
             epoch_loss = 0.0
@@ -77,5 +81,15 @@ class SAETrainer:
                 f"Recon: {epoch_recon:.4f} | "
                 f"L1: {epoch_l1:.4f}"
             )
+
+            # Early Stopping Check
+            if epoch_loss < best_loss:
+                best_loss = epoch_loss
+                patience_counter = 0
+            else:
+                patience_counter += 1
+                if patience_counter >= self.patience:
+                    print(f"\nEarly stopping triggered at epoch {epoch + 1} (No improvement for {self.patience} epochs)")
+                    break
 
         return history
